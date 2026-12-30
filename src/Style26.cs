@@ -15,11 +15,12 @@ partial class Note{
  var title=new Label{Text="轻笺",Width=58,Height=50,TextAlign=ContentAlignment.MiddleCenter,Font=new Font(Font,FontStyle.Bold)};head.Controls.Add(title);head.Resize+=(o,e)=>title.Left=head.Width/2-29;title.Left=head.Width/2-29;
  MouseEventHandler drag=(s,e)=>{if(e.Button!=MouseButtons.Left)return;if(e.Clicks==2){Max();return;}ReleaseCapture();SendMessage(Handle,161,2,0);};head.MouseDown+=drag;title.MouseDown+=drag;
  pin=Add(head,"置顶",-152,62,()=>{TopMost=!TopMost;Pin();});pin.ForeColor=blue;tips.SetToolTip(pin,"置顶时保持在普通窗口上方，暂停自动收起");Pin();Add(head,"＋ 新建",-86,76,()=>{NameNote(true);}).ForeColor=blue;
- Add(foot,"全部便笺",10,84,MenuNotes).ForeColor=blue;Add(foot,"工具箱",100,70,OpenToolbox).ForeColor=blue;
+ Add(foot,"全部便笺",10,84,MenuNotes).ForeColor=blue;
  info.SetBounds(foot.Width-187,0,169,42);info.Anchor=AnchorStyles.Right|AnchorStyles.Top;info.TextAlign=ContentAlignment.MiddleRight;info.Font=new Font(Font.FontFamily,9);foot.Controls.Add(info);foot.Paint+=(o,e)=>{using(var p=new Pen(line))e.Graphics.DrawLine(p,0,0,foot.Width,0);};}
  void StyleNote(){ForeColor=edit.ForeColor=ink;head.BackColor=foot.BackColor=chrome;BackColor=edit.BackColor=new[]{Color.FromArgb(255,253,246),Color.FromArgb(242,251,246),Color.FromArgb(244,248,255),Color.FromArgb(251,246,255)}[theme];}
  class Strip:ToolStripProfessionalRenderer{protected override void OnRenderToolStripBorder(ToolStripRenderEventArgs e){if(e.ToolStrip is MenuStrip){using(var pen=new Pen(line))e.Graphics.DrawLine(pen,0,e.ToolStrip.Height-1,e.ToolStrip.Width, e.ToolStrip.Height-1);}else base.OnRenderToolStripBorder(e);}}
- void StyleMenu(){bar.Renderer=new Strip();bar.BackColor=chrome;bar.ForeColor=ink;bar.Padding=new Padding(10,1,0,7);foreach(ToolStripMenuItem i in bar.Items){i.Padding=new Padding(2,3,2,3);}}
+ void StyleMenu(){bar.Renderer=new Strip();bar.BackColor=chrome;bar.ForeColor=ink;bar.Padding=new Padding(10,1,0,7);foreach(ToolStripMenuItem i in bar.Items){i.Padding=new Padding(4,3,4,3);if(i.Text.Contains("(&"))i.Text=i.Text.Split('(')[0];}}
 }
+
 
 

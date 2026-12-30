@@ -45,7 +45,7 @@ partial class Note:Form{
  Header();
  PaintTheme();edit.TextChanged+=(s,e)=>{dirty=true;info.Text="未保存";timer.Stop();timer.Start();};
  FormClosing+=(s,e)=>{if(!Confirm()){e.Cancel=true;return;}try{var r=WindowState==FormWindowState.Normal?Bounds:RestoreBounds;File.WriteAllLines(settings,new[]{r.X+"",r.Y+"",r.Width+"",r.Height+"",theme+"",TopMost?"1":"0",Path.GetFileName(path)??""});}catch{}};
- BuildMenu();ExtraMenu();Writing();SetupPrefs();ToolsMenu();StyleMenu();Tasks();InitPet();InitEdge();KeyPreview=true;KeyDown+=(s,e)=>{if(e.Modifiers==Keys.Control&&e.KeyCode==Keys.S){Save();e.SuppressKeyPress=true;}if(e.Modifiers==Keys.Control&&e.KeyCode==Keys.N){NameNote(true);e.SuppressKeyPress=true;}};
+ BuildMenu();ExtraMenu();Writing();SetupPrefs();StyleMenu();Tasks();InitPet();InitEdge();KeyPreview=true;KeyDown+=(s,e)=>{if(e.Modifiers==Keys.Control&&e.KeyCode==Keys.S){Save();e.SuppressKeyPress=true;}if(e.Modifiers==Keys.Control&&e.KeyCode==Keys.N){NameNote(true);e.SuppressKeyPress=true;}};
  Multi();if(blank)Open(null);else Open(path??Directory.GetFiles(notes,"*.txt").OrderByDescending(File.GetLastWriteTimeUtc).FirstOrDefault());Shown+=(s,e)=>edit.Focus();
  }
  void Pin(){pin.Text=TopMost?"已置顶":"置顶";}
