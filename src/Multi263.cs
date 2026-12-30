@@ -1,6 +1,6 @@
 using System;using System.Windows.Forms;using System.IO;using System.Drawing;using System.Linq;using System.Collections.Generic;using System.Text.RegularExpressions;
 partial class Note{
- const string version="2.6.3";
+ const string version="2.6.4";
  static List<Note> windows=new List<Note>();static bool running;
  static void RunNotes(string folder){running=true;var n=new Note(folder);n.Show();Application.Run();}
  Note NewWindow(){var n=new Note(dir,true);var r=Screen.FromControl(this).WorkingArea;n.Location=new Point(Math.Max(r.Left,Math.Min(Left+38,r.Right-n.Width)),Math.Max(r.Top,Math.Min(Top+38,r.Bottom-n.Height)));n.pet.Location=new Point(n.pet.Left,Math.Max(r.Top,n.pet.Top-68*windows.Count));n.Show();return n;}
